@@ -1,7 +1,7 @@
 Summary: Signing utility for UEFI binaries
 Name: pesign
 Version: 0.109
-Release: 6%{?dist}
+Release: 9%{?dist}
 Group: Development/System
 License: GPLv2
 URL: https://github.com/vathpela/pesign
@@ -11,7 +11,7 @@ BuildRequires: nspr-devel >= 4.9.2-1
 BuildRequires: nss-devel >= 3.13.6-1
 Requires: nspr nss nss-util nss-tools popt rpm coolkey opensc
 Requires(pre): shadow-utils
-ExclusiveArch: x86_64
+ExclusiveArch: x86_64 aarch64
 
 # there is no tarball at github, of course.  To get this version do:
 # git clone https://github.com/vathpela/pesign.git
@@ -22,6 +22,9 @@ Patch0001: 0001-Use-the-right-signing-method-on-the-RHEL-signing-mac.patch
 Patch0002: 0001-Fix-error-detected-by-coverity.patch
 Patch0003: 0001-One-more-tweak-for-RHEL-signing-rules.patch
 Patch0004: 0001-Changes-to-make-sure-we-inherit-CFLAGS-properly-from.patch
+Patch0005: 0001-Allow-aarch64-in-the-rhel-build-macros.patch
+Patch0006: 0001-Build-as-PIE-RELRO-binaries.patch
+Patch0007: 0001-Fix-some-man-page-errors.patch
 
 %description
 This package contains the pesign utility for signing UEFI binaries as
@@ -101,6 +104,22 @@ exit 0
 %endif
 
 %changelog
+* Tue Sep 02 2014 Peter Jones <pjones@redhat.com> - 0.109-9
+- Fix man page errors.
+  Resolves: rhbz#948850
+
+* Tue Sep 02 2014 Peter Jones <pjones@redhat.com> - 0.109-9
+- Build as PIE+RELRO binaries.
+  Resolves: rhbz#1092542
+
+* Wed Aug 27 2014 Peter Jones <pjones@redhat.com> - 0.109-8
+- Include aarch64 in the rpm macro
+  Related: rhbz#1100042
+
+* Wed Aug 27 2014 Peter Jones <pjones@redhat.com> - 0.109-7
+- Add aarch64.
+  Resolves: rhbz#1100042
+
 * Thu Mar 20 2014 Peter Jones <pjones@redhat.com> - 0.109-6
 - Make sure CFLAGS is inherited properly for -fstack-protector-strong.
   Resolves: rhbz#1070782
