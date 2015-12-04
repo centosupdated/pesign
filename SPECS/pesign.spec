@@ -11,7 +11,7 @@ BuildRequires: nspr-devel >= 4.9.2-1
 BuildRequires: nss-devel >= 3.13.6-1
 Requires: nspr nss nss-util nss-tools popt rpm coolkey opensc
 Requires(pre): shadow-utils
-ExclusiveArch: x86_64 aarch64
+ExclusiveArch: x86_64 aarch64 i686
 
 # there is no tarball at github, of course.  To get this version do:
 # git clone https://github.com/vathpela/pesign.git
