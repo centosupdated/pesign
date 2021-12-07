@@ -3,7 +3,7 @@
 Name:    pesign
 Summary: Signing utility for UEFI binaries
 Version: 113
-Release: 20%{?dist}
+Release: 17%{?dist}
 License: GPLv2
 URL:     https://github.com/vathpela/pesign
 
@@ -56,8 +56,6 @@ Patch0010: 0010-pesign-authorize-don-t-setfacl-etc-pki-pesign-foo.patch
 Patch0011: 0011-kernel-building-hack.patch
 Patch0012: 0012-Use-run-not-var-run.patch
 Patch0013: 0013-Turn-off-free-nonheap-object.patch
-Patch0014: 0014-macros.pesign-handle-centos-like-rhel-with-rhelver.patch
-Patch0015: 0015-Detect-the-presence-of-rpm-sign-when-checking-for-rh.patch
 
 %description
 This package contains the pesign utility for signing UEFI binaries as
@@ -170,18 +168,6 @@ certutil -d %{_sysconfdir}/pki/pesign/ -X -L > /dev/null
 %{python3_sitelib}/mockbuild/plugins/pesign.*
 
 %changelog
-* Fri Oct 01 2021 Peter Jones <pjones@redhat.com> - 113-20
-- Also detect whether rpm-sign is present when detecting RHEL builds.
-  Related: rhbz#1951104
-
-* Wed Sep 29 2021 Peter Jones <pjones@redhat.com> - 113-19
-- Detect the RHEL version number correctly in the rpm pesign macro
-  Related: rhbz#1951104
-
-* Tue Aug 10 2021 Peter Jones <pjones@redhat.com> - 113-18
-- Detect the CentOS version number correctly in rpm pesign macro
-  Related: rhbz#1991688
-
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 113-17
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
