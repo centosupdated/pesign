@@ -2,28 +2,29 @@
 
 Name:    pesign
 Summary: Signing utility for UEFI binaries
-Version: 113
-Release: 21%{?dist}
-License: GPLv2
-URL:     https://github.com/vathpela/pesign
+Version: 115
+Release: 4%{?dist}
+License: GPL-2.0-only
+URL:     https://github.com/rhboot/pesign
 
 Obsoletes: pesign-rh-test-certs <= 0.111-7
-BuildRequires: make
+BuildRequires: efivar-devel >= 38-1
 BuildRequires: gcc
 BuildRequires: git
+BuildRequires: libuuid-devel
+BuildRequires: make
+#BuildRequires: mandoc
 BuildRequires: nspr
+BuildRequires: nspr-devel >= 4.9.2-1
 BuildRequires: nss
+BuildRequires: nss-devel >= 3.13.6-1
+BuildRequires: nss-tools
 BuildRequires: nss-util
 BuildRequires: popt-devel
-BuildRequires: nss-tools
-BuildRequires: nspr-devel >= 4.9.2-1
-BuildRequires: nss-devel >= 3.13.6-1
-BuildRequires: efivar-devel >= 31-1
-BuildRequires: libuuid-devel
+BuildRequires: python3
+BuildRequires: python3-rpm-macros
 BuildRequires: tar
 BuildRequires: xz
-BuildRequires: python3-rpm-macros
-BuildRequires: python3
 %if 0%{?rhel} >= 7 || 0%{?fedora} >= 17
 BuildRequires: systemd-rpm-macros
 %endif
@@ -42,22 +43,9 @@ BuildRequires: rh-signing-tools >= 1.20-2
 Source0: https://github.com/rhboot/pesign/releases/download/%{version}/pesign-%{version}.tar.bz2
 Source1: certs.tar.xz
 Source2: pesign.py
+Source3: pesign.patches
 
-Patch0001: 0001-efikeygen-Fix-the-build-with-nss-3.44.patch
-Patch0002: 0002-pesigcheck-Fix-a-wrong-assignment.patch
-Patch0003: 0003-Make-0.112-client-and-server-work-with-the-113-proto.patch
-Patch0004: 0004-Rename-var-run-to-run.patch
-Patch0005: 0005-Apparently-opensc-got-updated-and-the-token-name-cha.patch
-Patch0006: 0006-client-try-run-and-var-run-for-the-socket-path.patch
-Patch0007: 0007-client-remove-an-extra-debug-print.patch
-Patch0008: 0008-Move-most-of-macros.pesign-to-pesign-rpmbuild-helper.patch
-Patch0009: 0009-pesign-authorize-shellcheck.patch
-Patch0010: 0010-pesign-authorize-don-t-setfacl-etc-pki-pesign-foo.patch
-Patch0011: 0011-kernel-building-hack.patch
-Patch0012: 0012-Use-run-not-var-run.patch
-Patch0013: 0013-Turn-off-free-nonheap-object.patch
-Patch0014: 0014-macros.pesign-handle-centos-like-rhel-with-rhelver.patch
-Patch0015: 0015-Detect-the-presence-of-rpm-sign-when-checking-for-rh.patch
+%include %{SOURCE3}
 
 %description
 This package contains the pesign utility for signing UEFI binaries as
@@ -76,6 +64,11 @@ git config --unset user.email
 git config --unset user.name
 
 %build
+# Workaround for mandoc not being packaged
+for f in authvar.1 efikeygen.1 pesigcheck.1 pesign-client.1 pesign.1; do
+    cp src/"$f".mdoc src/"$f"
+done
+
 make PREFIX=%{_prefix} LIBDIR=%{_libdir}
 
 %install
@@ -143,7 +136,6 @@ certutil -d %{_sysconfdir}/pki/pesign/ -X -L > /dev/null
 %doc README TODO
 %{_bindir}/authvar
 %{_bindir}/efikeygen
-%{_bindir}/efisiglist
 %{_bindir}/pesigcheck
 %{_bindir}/pesign
 %{_bindir}/pesign-client
@@ -170,20 +162,47 @@ certutil -d %{_sysconfdir}/pki/pesign/ -X -L > /dev/null
 %{python3_sitelib}/mockbuild/plugins/pesign.*
 
 %changelog
-* Tue Dec 14 2021 Robbie Harwood <rharwood@redhat.com> - 113-21
-- Sync with beta changes
-- Resolves: rhbz#2030501
+* Mon Apr 04 2022 Robbie Harwood <rharwood@redhat.com>
+- Detect presence of rpm-sign when checking for rhel-ness
+- Resolves: #2044886
 
-* Tue Aug 10 2021 Peter Jones <pjones@redhat.com> - 113-18
-- Detect the CentOS version number correctly in rpm pesign macro
-  Related: rhbz#1991688
+* Fri Apr 01 2022 Robbie Harwood <rharwood@redhat.com> - 115-3
+- Correct handling of rhel and centos macros
+- Resolves: #2044886
 
-* Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 113-17
-- Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
-  Related: rhbz#1991688
+* Fri Mar 25 2022 Robbie Harwood <rharwood@redhat.com> - 115-2
+- Add -D_GLIBCXX_ASSERTIONS
+- Resolves: #2044886
 
-* Fri Apr 16 2021 Mohan Boddu <mboddu@redhat.com> - 113-16
-- Rebuilt for RHEL 9 BETA on Apr 15th 2021. Related: rhbz#1947937
+* Tue Mar 08 2022 Robbie Harwood <rharwood@redhat.com> - 115-1
+- New upstream version (115)
+- Resolves: #2044886
+
+* Mon Feb 14 2022 Robbie Harwood <rharwood@redhat.com> - 114-4
+- Fix explicit NULL deref when daemonizing
+- Resolves: #2049320
+
+* Wed Feb 09 2022 Robbie Harwood <rharwood@redhat.com> - 114-3
+- Rebuild; no code changes
+- Resolves: #2049320
+
+* Wed Feb 09 2022 Robbie Harwood <rharwood@redhat.com> - 114-2
+- Fix build on aarch64
+- Resolves: #2049320
+
+* Tue Feb 08 2022 Robbie Harwood <rharwood@redhat.com> - 114-1
+- New upstream version (114)
+- Resolves: #2049320
+
+* Fri Jan 21 2022 Fedora Release Engineering <releng@fedoraproject.org> - 113-18
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_36_Mass_Rebuild
+
+* Fri Jul 23 2021 Fedora Release Engineering <releng@fedoraproject.org> - 113-17
+- Rebuilt for https://fedoraproject.org/wiki/Fedora_35_Mass_Rebuild
+
+* Tue Mar 02 2021 Zbigniew Jędrzejewski-Szmek <zbyszek@in.waw.pl> - 113-16
+- Rebuilt for updated systemd-rpm-macros
+  See https://pagure.io/fesco/issue/2583.
 
 * Wed Jan 27 2021 Fedora Release Engineering <releng@fedoraproject.org> - 113-15
 - Rebuilt for https://fedoraproject.org/wiki/Fedora_34_Mass_Rebuild
