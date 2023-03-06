@@ -3,7 +3,7 @@
 Name:    pesign
 Summary: Signing utility for UEFI binaries
 Version: 115
-Release: 4%{?dist}
+Release: 6%{?dist}
 License: GPL-2.0-only
 URL:     https://github.com/rhboot/pesign
 
@@ -162,6 +162,14 @@ certutil -d %{_sysconfdir}/pki/pesign/ -X -L > /dev/null
 %{python3_sitelib}/mockbuild/plugins/pesign.*
 
 %changelog
+* Wed Jan 18 2023 Robbie Harwood <rharwood@redhat.com> - 115-6
+- Fix chmod invocation
+- Resolves: CVE-2022-3560
+
+* Wed Jan 18 2023 Robbie Harwood <rharwood@redhat.com> - 115-5
+- Deprecate pesign-authorize and drop ACL use
+- Resolves: CVE-2022-3560
+
 * Mon Apr 04 2022 Robbie Harwood <rharwood@redhat.com>
 - Detect presence of rpm-sign when checking for rhel-ness
 - Resolves: #2044886
