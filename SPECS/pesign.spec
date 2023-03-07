@@ -1,7 +1,7 @@
 Summary: Signing utility for UEFI binaries
 Name: pesign
 Version: 0.109
-Release: 10%{?dist}
+Release: 11%{?dist}
 Group: Development/System
 License: GPLv2
 URL: https://github.com/vathpela/pesign
@@ -18,21 +18,9 @@ ExclusiveArch: x86_64 aarch64
 # git checkout %%{version}
 Source0: pesign-%{version}.tar.bz2
 Source1: rh-test-certs.tar.bz2
-Patch0001: 0001-Use-the-right-signing-method-on-the-RHEL-signing-mac.patch
-Patch0002: 0002-Fix-error-detected-by-coverity.patch
-Patch0003: 0003-One-more-tweak-for-RHEL-signing-rules.patch
-Patch0004: 0004-Changes-to-make-sure-we-inherit-CFLAGS-properly-from.patch
-Patch0005: 0005-Allow-aarch64-in-the-rhel-build-macros.patch
-Patch0006: 0006-Build-as-PIE-RELRO-binaries.patch
-Patch0007: 0007-Fix-some-man-page-errors.patch
-Patch0008: 0008-A-more-plugable-way-of-setting-ACLs-for-pesign.patch
-Patch0009: 0009-Add-install-targets-for-3c2374b-and-make-the-filenam.patch
-Patch0010: 0010-setfacl-the-nss-DBs-to-our-authorized-users-not-just.patch
-Patch0011: 0011-Don-t-setfacl-when-the-socket-or-dir-aren-t-there.patch
-Patch0012: 0012-setfacl-the-db-as-well.patch
-Patch0013: 0013-Improve-our-setfacl-scripts-for-database-and-socket-.patch
-Patch0014: 0014-Make-pesign-authorize-users-groups-not-be-in-sbin.patch
-Patch0015: 0015-Actually-setfacl-each-directory-of-our-key-storage.patch
+Source3: pesign.patches
+
+%include %{SOURCE3}
 
 %description
 This package contains the pesign utility for signing UEFI binaries as
@@ -100,8 +88,7 @@ exit 0
 %{_bindir}/efikeygen
 %{_sysconfdir}/popt.d/pesign.popt
 %{_sysconfdir}/rpm/macros.pesign
-%{_libexecdir}/pesign/pesign-authorize-users
-%{_libexecdir}/pesign/pesign-authorize-groups
+%{_libexecdir}/pesign/pesign-authorize
 %config(noreplace)/%{_sysconfdir}/pesign/users
 %config(noreplace)/%{_sysconfdir}/pesign/groups
 %{_mandir}/man*/*
@@ -116,6 +103,10 @@ exit 0
 %endif
 
 %changelog
+* Wed Jan 18 2023 Robbie Harwood <rharwood@redhat.com> - 0.109-11
+- Backport newer, deprecated pesign-authorize
+- Resolves: CVE-2022-3560
+
 * Mon May 16 2016 Peter Jones <pjones@redhat.com> - - 0.109-10
 - Add support for /etc/pesign/users and /etc/pesign/groups
   Resolves: rhbz#1141263

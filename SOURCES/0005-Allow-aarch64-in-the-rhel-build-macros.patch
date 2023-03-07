@@ -1,7 +1,7 @@
-From abc2125fad51b2a3889248412ecc654c38d2efbb Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: "d.marlin" <dmarlin@redhat.com>
 Date: Wed, 27 Aug 2014 16:26:45 -0400
-Subject: [PATCH 05/15] Allow aarch64 in the rhel build macros.
+Subject: [PATCH] Allow aarch64 in the rhel build macros.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -23,6 +23,3 @@ index 7faa4a1..39374ce 100644
      if [ "0%{?rhel}" -ge "7" -a -f /usr/bin/rpm-sign ]; then		\
        nss=$(mktemp -p $PWD -d)						\
        echo > ${nss}/pwfile						\
--- 
-2.5.5
-

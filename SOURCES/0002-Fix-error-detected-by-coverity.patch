@@ -1,7 +1,7 @@
-From cca5baa1797e5cee78a32ba444c0327bd316d7b1 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 25 Oct 2013 10:08:32 -0400
-Subject: [PATCH 02/15] Fix error detected by coverity.
+Subject: [PATCH] Fix error detected by coverity.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -21,6 +21,3 @@ index ca097e6..2080b98 100644
  	memcpy(&sd->SignatureOwner, &owner, sizeof (owner));
  	memcpy(sd->SignatureData, sig, sl->SignatureSize -
  						sizeof (efi_guid_t));
--- 
-2.5.5
-

@@ -1,7 +1,7 @@
-From 054279b3c15f28513e2d5eefb2035392ec811ca5 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 2 Sep 2014 11:27:58 -0400
-Subject: [PATCH 07/15] Fix some man page errors.
+Subject: [PATCH] Fix some man page errors.
 
 Resolves: rhbz#948850
 
@@ -79,17 +79,14 @@ index 0a62e36..03603ca 100644
  
  .TP
  \fB-\-show-signature\fR
-@@ -62,6 +69,10 @@ Show information about the signature of the input binary.
+@@ -61,6 +68,10 @@ Show information about the signature of the input binary.
+ \fB-\-remove-signature\fR
  Remove the signature section from the binary.
  
- .TP
++.TP
 +\fB-\-signature-number\fR=\fIsignum\fR
 +Specify which signature to operate on.  This field is zero-indexed.
 +
-+.TP
+ .TP
  \fB-\-export-pubkey\fR=\fIoutkey\fR
  Export the public key specified by --certificate to \fIoutkey\fR
- 
--- 
-2.5.5
-

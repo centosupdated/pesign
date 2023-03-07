@@ -1,7 +1,7 @@
-From b328f6ede664d5c37ecbd957355a991862191ff9 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 18 Mar 2014 11:41:18 -0400
-Subject: [PATCH 04/15] Changes to make sure we inherit CFLAGS properly from
+Subject: [PATCH] Changes to make sure we inherit CFLAGS properly from
  rpmbuild.
 
 This makes sure we build with -fstack-protector-strong when invoked
@@ -9,15 +9,40 @@ correctly with it in CFLAGS="" from make.
 
 Signed-off-by: Peter Jones <pesign-owner@fedoraproject.org>
 ---
+ libdpe/pe_allocspace.c |  1 +
+ src/efikeygen.c        |  2 +-
  Make.defaults          |  7 ++++---
  Make.efirules          |  6 +++---
  Make.rules             | 10 +++++-----
- libdpe/pe_allocspace.c |  1 +
  src/Makefile           |  2 +-
- src/efikeygen.c        |  2 +-
  util/Makefile          |  2 +-
  7 files changed, 16 insertions(+), 14 deletions(-)
 
+diff --git a/libdpe/pe_allocspace.c b/libdpe/pe_allocspace.c
+index 716373c..1f0f44a 100644
+--- a/libdpe/pe_allocspace.c
++++ b/libdpe/pe_allocspace.c
+@@ -19,6 +19,7 @@
+ 
+ #include "libdpe.h"
+ 
++#include <assert.h>
+ #include <unistd.h>
+ #include <sys/mman.h>
+ #include <sys/types.h>
+diff --git a/src/efikeygen.c b/src/efikeygen.c
+index ac27acc..45ee5c5 100644
+--- a/src/efikeygen.c
++++ b/src/efikeygen.c
+@@ -333,7 +333,7 @@ populate_extensions(cms_context *cms, CERTCertificate *cert,
+ 
+ 	oid = SECOID_FindOIDByTag(SEC_OID_PKCS9_EXTENSION_REQUEST);
+ 
+-	for (int i; crq->attributes[i]; i++) {
++	for (int i = 0 ; crq->attributes[i]; i++) {
+ 		attr = crq->attributes[i];
+ 		if (attr->attrType.len != oid->oid.len)
+ 			continue;
 diff --git a/Make.defaults b/Make.defaults
 index e2c967b..0995e5b 100644
 --- a/Make.defaults
@@ -96,18 +121,6 @@ index 999d717..2749521 100644
 +	$(CC) $(INCDIR) $(BUILDFLAGS) $(CPPFLAGS) -E $< -o $@
  
  %.c : %.h
-diff --git a/libdpe/pe_allocspace.c b/libdpe/pe_allocspace.c
-index 716373c..1f0f44a 100644
---- a/libdpe/pe_allocspace.c
-+++ b/libdpe/pe_allocspace.c
-@@ -19,6 +19,7 @@
- 
- #include "libdpe.h"
- 
-+#include <assert.h>
- #include <unistd.h>
- #include <sys/mman.h>
- #include <sys/types.h>
 diff --git a/src/Makefile b/src/Makefile
 index f478aa6..e45d2a3 100644
 --- a/src/Makefile
@@ -121,19 +134,6 @@ index f478aa6..e45d2a3 100644
  
  TARGETS = pesign authvar client efisiglist efikeygen peverify
  
-diff --git a/src/efikeygen.c b/src/efikeygen.c
-index ac27acc..45ee5c5 100644
---- a/src/efikeygen.c
-+++ b/src/efikeygen.c
-@@ -333,7 +333,7 @@ populate_extensions(cms_context *cms, CERTCertificate *cert,
- 
- 	oid = SECOID_FindOIDByTag(SEC_OID_PKCS9_EXTENSION_REQUEST);
- 
--	for (int i; crq->attributes[i]; i++) {
-+	for (int i = 0 ; crq->attributes[i]; i++) {
- 		attr = crq->attributes[i];
- 		if (attr->attrType.len != oid->oid.len)
- 			continue;
 diff --git a/util/Makefile b/util/Makefile
 index 1cf782c..ff11cb8 100644
 --- a/util/Makefile
@@ -147,6 +147,3 @@ index 1cf782c..ff11cb8 100644
  
  TARGETS = setupsb.efi dumpsb.efi clearpk.efi
  
--- 
-2.5.5
-

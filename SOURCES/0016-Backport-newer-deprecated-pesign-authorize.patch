@@ -1,0 +1,149 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Robbie Harwood <rharwood@redhat.com>
+Date: Wed, 18 Jan 2023 15:14:55 -0500
+Subject: [PATCH] Backport newer, deprecated pesign-authorize
+
+Resolves: CVE-2022-3560
+Signed-off-by: Robbie Harwood <rharwood@redhat.com>
+---
+ src/Makefile                |  3 +--
+ src/pesign-authorize        | 13 +++++++++++++
+ src/pesign-authorize-groups | 30 ------------------------------
+ src/pesign-authorize-users  | 30 ------------------------------
+ src/pesign.service.in       |  3 +--
+ src/pesign.sysvinit.in      |  3 +--
+ 6 files changed, 16 insertions(+), 66 deletions(-)
+ create mode 100644 src/pesign-authorize
+ delete mode 100644 src/pesign-authorize-groups
+ delete mode 100644 src/pesign-authorize-users
+
+diff --git a/src/Makefile b/src/Makefile
+index 41a622f..4900905 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -77,8 +77,7 @@ install_systemd: pesign.service
+ 	$(INSTALL) -d -m 755 $(INSTALLROOT)/usr/lib/systemd/system/
+ 	$(INSTALL) -m 644 pesign.service $(INSTALLROOT)/usr/lib/systemd/system/
+ 	$(INSTALL) -d -m 755 $(INSTALLROOT)$(libexecdir)/pesign/
+-	$(INSTALL) -m 755 pesign-authorize-users $(INSTALLROOT)$(libexecdir)/pesign/pesign-authorize-users
+-	$(INSTALL) -m 755 pesign-authorize-groups $(INSTALLROOT)$(libexecdir)/pesign/pesign-authorize-groups
++	$(INSTALL) -m 755 pesign-authorize $(INSTALLROOT)$(libexecdir)/pesign/pesign-authorize
+ 	$(INSTALL) -d -m 700 $(INSTALLROOT)/etc/pesign
+ 	$(INSTALL) -m 600 /dev/null $(INSTALLROOT)/etc/pesign/users
+ 	$(INSTALL) -m 600 /dev/null $(INSTALLROOT)/etc/pesign/groups
+diff --git a/src/pesign-authorize b/src/pesign-authorize
+new file mode 100644
+index 0000000..aa8b110
+--- /dev/null
++++ b/src/pesign-authorize
+@@ -0,0 +1,13 @@
++#!/bin/bash
++set -e
++set -u
++
++# License: GPLv2
++
++# This script is deprecated and will be removed in a future release.
++
++sleep 3
++for x in /var/run/pesign/ /etc/pki/pesign/ ; do
++	chown -R pesign:pesign "${x}" || true
++	chmod -R ug+rwX "${x}" || true
++done
+diff --git a/src/pesign-authorize-groups b/src/pesign-authorize-groups
+deleted file mode 100644
+index cf51fb6..0000000
+--- a/src/pesign-authorize-groups
++++ /dev/null
+@@ -1,30 +0,0 @@
+-#!/bin/bash
+-set -e
+-
+-#
+-# With /run/pesign/socket on tmpfs, a simple way of restoring the
+-# acls for specific groups is useful
+-#
+-#  Compare to: http://infrastructure.fedoraproject.org/cgit/ansible.git/tree/roles/bkernel/tasks/main.yml?id=17198dadebf59d8090b7ed621bc8ab22152d2eb6
+-#
+-
+-# License: GPLv2
+-
+-if [ -r /etc/pesign/groups ]; then
+-    for group in $(cat /etc/pesign/groups); do
+-	if [ -d /var/run/pesign ]; then
+-	    setfacl -m g:${group}:rx /var/run/pesign
+-	    if [ -e /var/run/pesign/socket ]; then
+-		setfacl -m g:${group}:rw /var/run/pesign/socket
+-	    fi
+-	fi
+-	for x in /etc/pki/pesign*/ ; do
+-	    if [ -d ${x} ]; then
+-		setfacl -m g:${group}:rx ${x}
+-		for y in ${x}{cert8,key3,secmod}.db ; do
+-		    setfacl -m g:${group}:rw ${y}
+-		done
+-	    fi
+-	done
+-    done
+-fi
+diff --git a/src/pesign-authorize-users b/src/pesign-authorize-users
+deleted file mode 100644
+index 940138e..0000000
+--- a/src/pesign-authorize-users
++++ /dev/null
+@@ -1,30 +0,0 @@
+-#!/bin/bash
+-set -e
+-
+-#
+-# With /run/pesign/socket on tmpfs, a simple way of restoring the
+-# acls for specific users is useful
+-#
+-#  Compare to: http://infrastructure.fedoraproject.org/cgit/ansible.git/tree/roles/bkernel/tasks/main.yml?id=17198dadebf59d8090b7ed621bc8ab22152d2eb6
+-#
+-
+-# License: GPLv2
+-
+-if [ -r /etc/pesign/users ]; then
+-    for username in $(cat /etc/pesign/users); do
+-	if [ -d /var/run/pesign ]; then
+-	    setfacl -m g:${username}:rx /var/run/pesign
+-	    if [ -e /var/run/pesign/socket ]; then
+-		setfacl -m g:${username}:rw /var/run/pesign/socket
+-	    fi
+-	fi
+-	for x in /etc/pki/pesign*/ ; do
+-	    if [ -d ${x} ]; then
+-		setfacl -m g:${username}:rx ${x}
+-		for y in ${x}{cert8,key3,secmod}.db ; do
+-		    setfacl -m g:${username}:rw ${y}
+-		done
+-	    fi
+-	done
+-    done
+-fi
+diff --git a/src/pesign.service.in b/src/pesign.service.in
+index aaa408e..c75a000 100644
+--- a/src/pesign.service.in
++++ b/src/pesign.service.in
+@@ -6,5 +6,4 @@ PrivateTmp=true
+ Type=forking
+ PIDFile=/var/run/pesign.pid
+ ExecStart=/usr/bin/pesign --daemonize
+-ExecStartPost=@@LIBEXECDIR@@/pesign/pesign-authorize-users
+-ExecStartPost=@@LIBEXECDIR@@/pesign/pesign-authorize-groups
++ExecStartPost=@@LIBEXECDIR@@/pesign/pesign-authorize
+diff --git a/src/pesign.sysvinit.in b/src/pesign.sysvinit.in
+index d8fffca..9ab36d6 100644
+--- a/src/pesign.sysvinit.in
++++ b/src/pesign.sysvinit.in
+@@ -24,8 +24,7 @@ start(){
+     RETVAL=$?
+     echo
+     touch /var/lock/subsys/pesign
+-    @@LIBEXECDIR@@/pesign/pesign-authorize-users
+-    @@LIBEXECDIR@@/pesign/pesign-authorize-groups
++    @@LIBEXECDIR@@/pesign/pesign-authorize
+ }
+ 
+ stop(){

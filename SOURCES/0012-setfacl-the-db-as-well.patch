@@ -1,7 +1,7 @@
-From cdca8c5dfeee969267dacc5846d8c11e84c2fcfe Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 20 Nov 2015 19:21:39 -0500
-Subject: [PATCH 12/15] setfacl the db as well
+Subject: [PATCH] setfacl the db as well
 
 And also get all our "-m [ug]:${name}:$perm" arguments right.
 
@@ -47,6 +47,3 @@ index 22bddec..a43ce44 100644
 +	fi
      done
  fi
--- 
-2.5.5
-

@@ -1,7 +1,7 @@
-From 9cd3272fc54f7941f347c4ec9e15176c2ed7da36 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Wed, 20 Apr 2016 11:44:08 -0400
-Subject: [PATCH 13/15] Improve our setfacl scripts for database and socket
+Subject: [PATCH] Improve our setfacl scripts for database and socket
  ownership.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
@@ -87,6 +87,3 @@ index a43ce44..8b9a885 100644
 +	done
      done
  fi
--- 
-2.5.5
-

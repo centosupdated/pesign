@@ -1,8 +1,8 @@
-From fc08bd9a51b4bf576f7d6c1df6fb3f3d8dba26c1 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 9 Jun 2015 16:00:00 -0400
-Subject: [PATCH 09/15] Add "install" targets for 3c2374b and make the
- filenames a little nicer.
+Subject: [PATCH] Add "install" targets for 3c2374b and make the filenames a
+ little nicer.
 
 Related: rhbz#1141263
 
@@ -61,6 +61,3 @@ index 1993570..e500204 100644
          setfacl -m u:${username}:rx /var/run/pesign
          setfacl -m u:${username}:rw /var/run/pesign/socket
      done
--- 
-2.5.5
-

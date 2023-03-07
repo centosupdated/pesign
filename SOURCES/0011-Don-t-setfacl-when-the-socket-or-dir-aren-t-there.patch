@@ -1,7 +1,7 @@
-From 4bf644cdc1908aaa04de304174d985665de5947d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Fri, 20 Nov 2015 19:19:49 -0500
-Subject: [PATCH 11/15] Don't setfacl when the socket or dir aren't there.
+Subject: [PATCH] Don't setfacl when the socket or dir aren't there.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 (cherry picked from commit 4c70ae807156099bf027b57a94b7eae0a810b947)
@@ -50,6 +50,3 @@ index 9c38a25..22bddec 100644
 +	fi
      done
  fi
--- 
-2.5.5
-

@@ -1,7 +1,7 @@
-From f1212565b3783564a50f98a652588091a6680908 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Pat Riehecky <riehecky@fnal.gov>
 Date: Fri, 12 Sep 2014 09:37:07 -0500
-Subject: [PATCH 08/15] A more plugable way of setting ACLs for pesign
+Subject: [PATCH] A more plugable way of setting ACLs for pesign
 
 The sysvinit script provided with pesign sets ACLS for the pesign/socket
 file for kojibuilder:kojibuilder.  The systemd unit, however, does not.
@@ -93,6 +93,3 @@ index ea37c58..6f20560 100644
  }
  
  stop(){
--- 
-2.5.5
-

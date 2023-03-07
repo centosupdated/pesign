@@ -1,7 +1,7 @@
-From 0c973c36bf25a863db868d518265b5e7ee722764 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Wed, 10 Jun 2015 14:56:38 -0400
-Subject: [PATCH 14/15] Make pesign-authorize-{users,groups} not be in sbin.
+Subject: [PATCH] Make pesign-authorize-{users,groups} not be in sbin.
 
 If it's in sbin, it needs a man page.  On fedora/rhel it should go in
 libexec, on debian probably /usr/share someplace.  This change puts it
@@ -119,6 +119,3 @@ index 6f20560..d8fffca 100644
  }
  
  stop(){
--- 
-2.5.5
-

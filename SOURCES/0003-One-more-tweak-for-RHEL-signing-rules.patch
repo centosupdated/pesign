@@ -1,7 +1,7 @@
-From d895607d9575600e6bbc13724caa704982540f8d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 29 Oct 2013 11:27:31 -0400
-Subject: [PATCH 03/15] One more tweak for RHEL signing rules.
+Subject: [PATCH] One more tweak for RHEL signing rules.
 
 It never ends.
 
@@ -23,6 +23,3 @@ index 143ef8e..7faa4a1 100644
        nss=$(mktemp -p $PWD -d)						\
        echo > ${nss}/pwfile						\
        certutil -N -d ${nss} -f ${nss}/pwfile				\
--- 
-2.5.5
-

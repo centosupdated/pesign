@@ -1,8 +1,8 @@
-From 82cf315182deacdc488b465cb50d8c0d692f4dcc Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Thu, 19 Nov 2015 11:36:59 -0500
-Subject: [PATCH 10/15] setfacl the nss DBs to our authorized users, not just
- the socket.
+Subject: [PATCH] setfacl the nss DBs to our authorized users, not just the
+ socket.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 (cherry picked from commit 1a9a8eefe8f9a9b21996151a5afd956df22921ea)
@@ -35,6 +35,3 @@ index e500204..9c38a25 100644
 +        setfacl -m u:${username}:r /etc/pki/pesign/{cert8,key3,secmod}.db
      done
  fi
--- 
-2.5.5
-
