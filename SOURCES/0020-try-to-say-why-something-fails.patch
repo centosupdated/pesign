@@ -1,13 +1,13 @@
-From 81583146602bba96728fa7544c8e856b32c22ee4 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 25 Apr 2017 17:01:13 -0400
-Subject: [PATCH 20/29] try to say why something fails
+Subject: [PATCH] try to say why something fails
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
  src/certdb.c             |  15 ++-
- src/certdb.h             |   2 +-
  src/pesigcheck.c         | 244 ++++++++++++++++++++++++++++++++++++++++++-----
+ src/certdb.h             |   2 +-
  src/pesigcheck_context.h |   1 +
  4 files changed, 233 insertions(+), 29 deletions(-)
 
@@ -58,19 +58,6 @@ index 1078a8a..fae80af 100644
 -	return check_db(which, ctx, check_cert, data, datalen);
 +	return check_db(which, ctx, check_cert, data, datalen, match);
  }
-diff --git a/src/certdb.h b/src/certdb.h
-index ccf3c87..8402299 100644
---- a/src/certdb.h
-+++ b/src/certdb.h
-@@ -43,7 +43,7 @@ typedef struct {
- 
- extern db_status check_db_hash(db_specifier which, pesigcheck_context *ctx);
- extern db_status check_db_cert(db_specifier which, pesigcheck_context *ctx,
--				void *data, ssize_t datalen);
-+				void *data, ssize_t datalen, SECItem *match);
- 
- extern void init_cert_db(pesigcheck_context *ctx, int use_system_dbs);
- extern int add_cert_db(pesigcheck_context *ctx, const char *filename);
 diff --git a/src/pesigcheck.c b/src/pesigcheck.c
 index d7be542..c8e1086 100644
 --- a/src/pesigcheck.c
@@ -402,6 +389,19 @@ index d7be542..c8e1086 100644
  	pesigcheck_context_fini(&ctx);
  
  	NSS_Shutdown();
+diff --git a/src/certdb.h b/src/certdb.h
+index ccf3c87..8402299 100644
+--- a/src/certdb.h
++++ b/src/certdb.h
+@@ -43,7 +43,7 @@ typedef struct {
+ 
+ extern db_status check_db_hash(db_specifier which, pesigcheck_context *ctx);
+ extern db_status check_db_cert(db_specifier which, pesigcheck_context *ctx,
+-				void *data, ssize_t datalen);
++				void *data, ssize_t datalen, SECItem *match);
+ 
+ extern void init_cert_db(pesigcheck_context *ctx, int use_system_dbs);
+ extern int add_cert_db(pesigcheck_context *ctx, const char *filename);
 diff --git a/src/pesigcheck_context.h b/src/pesigcheck_context.h
 index 7b5cc89..aec415e 100644
 --- a/src/pesigcheck_context.h
@@ -414,6 +414,3 @@ index 7b5cc89..aec415e 100644
  
  	hashlist *hashes;
  
--- 
-2.13.4
-

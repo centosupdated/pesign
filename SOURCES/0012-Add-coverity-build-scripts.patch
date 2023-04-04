@@ -1,27 +1,18 @@
-From 95327e6d9bd4f70980acd8fd6c9524265990dc4d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Wed, 10 May 2017 10:49:57 -0400
-Subject: [PATCH 12/29] Add coverity build scripts
+Subject: [PATCH] Add coverity build scripts
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
- .gitignore    |  1 +
  Make.coverity | 37 +++++++++++++++++++++++++++++++++++++
  Make.defaults |  2 ++
  Make.rules    |  4 ++++
  Makefile      |  1 +
+ .gitignore    |  1 +
  5 files changed, 45 insertions(+)
  create mode 100644 Make.coverity
 
-diff --git a/.gitignore b/.gitignore
-index 1635ba2..847e172 100644
---- a/.gitignore
-+++ b/.gitignore
-@@ -12,3 +12,4 @@
- *.tar.*
- *.rpm
- core.*
-+cov-int
 diff --git a/Make.coverity b/Make.coverity
 new file mode 100644
 index 0000000..b80b091
@@ -99,6 +90,12 @@ index db8eb7e..ca1a359 100644
  
  SUBDIRS := include libdpe src
  
--- 
-2.13.4
-
+diff --git a/.gitignore b/.gitignore
+index 1635ba2..847e172 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -12,3 +12,4 @@
+ *.tar.*
+ *.rpm
+ core.*
++cov-int

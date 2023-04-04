@@ -1,7 +1,7 @@
-From 799808b265ac6f82fa1268fd696d70357acce69c Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 25 Apr 2017 16:15:07 -0400
-Subject: [PATCH 10/29] signerInfos: make sure err is always initialized
+Subject: [PATCH] signerInfos: make sure err is always initialized
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -22,6 +22,3 @@ index 721db90..9e0af23 100644
  
  	if (!signerInfo_list_p)
  		return -1;
--- 
-2.13.4
-

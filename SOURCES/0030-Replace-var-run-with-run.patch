@@ -1,4 +1,4 @@
-From cd26e9e9a7816efe2c1ce9c36d9cb14988c70dc9 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Robbie Harwood <rharwood@redhat.com>
 Date: Mon, 8 Nov 2021 17:58:09 -0500
 Subject: [PATCH] Replace /var/run with /run
@@ -15,8 +15,8 @@ don't backport well.
 
 Signed-off-by: Robbie Harwood <rharwood@redhat.com>
 ---
- src/Makefile           |  2 +-
  src/daemon.h           |  4 ++--
+ src/Makefile           |  2 +-
  src/macros.pesign      | 12 ++++++------
  src/pesign-authorize   |  2 +-
  src/pesign.service.in  |  2 +-
@@ -24,19 +24,6 @@ Signed-off-by: Robbie Harwood <rharwood@redhat.com>
  src/tmpfiles.conf      |  2 +-
  7 files changed, 17 insertions(+), 17 deletions(-)
 
-diff --git a/src/Makefile b/src/Makefile
-index 7d68fa1..a11e2b4 100644
---- a/src/Makefile
-+++ b/src/Makefile
-@@ -68,7 +68,7 @@ install_sysvinit: pesign.sysvinit
- install :
- 	$(INSTALL) -d -m 700 $(INSTALLROOT)/etc/pki/pesign/
- 	$(INSTALL) -d -m 700 $(INSTALLROOT)/etc/pki/pesign-rh-test/
--	$(INSTALL) -d -m 770 $(INSTALLROOT)/var/run/pesign/
-+	$(INSTALL) -d -m 770 $(INSTALLROOT)/run/pesign/
- 	$(INSTALL) -d -m 755 $(INSTALLROOT)$(bindir)
- 	$(INSTALL) -m 755 authvar $(INSTALLROOT)$(bindir)
- 	$(INSTALL) -m 755 pesign $(INSTALLROOT)$(bindir)
 diff --git a/src/daemon.h b/src/daemon.h
 index d97eab9..db42c16 100644
 --- a/src/daemon.h
@@ -51,6 +38,19 @@ index d97eab9..db42c16 100644
 +#define PIDFILE		"/run/pesign.pid"
  
  #endif /* DAEMON_H */
+diff --git a/src/Makefile b/src/Makefile
+index 7d68fa1..a11e2b4 100644
+--- a/src/Makefile
++++ b/src/Makefile
+@@ -68,7 +68,7 @@ install_sysvinit: pesign.sysvinit
+ install :
+ 	$(INSTALL) -d -m 700 $(INSTALLROOT)/etc/pki/pesign/
+ 	$(INSTALL) -d -m 700 $(INSTALLROOT)/etc/pki/pesign-rh-test/
+-	$(INSTALL) -d -m 770 $(INSTALLROOT)/var/run/pesign/
++	$(INSTALL) -d -m 770 $(INSTALLROOT)/run/pesign/
+ 	$(INSTALL) -d -m 755 $(INSTALLROOT)$(bindir)
+ 	$(INSTALL) -m 755 authvar $(INSTALLROOT)$(bindir)
+ 	$(INSTALL) -m 755 pesign $(INSTALLROOT)$(bindir)
 diff --git a/src/macros.pesign b/src/macros.pesign
 index dfdac02..f135c29 100644
 --- a/src/macros.pesign
@@ -146,6 +146,3 @@ index c1cf355..3375ad5 100644
 @@ -1 +1 @@
 -D /var/run/pesign 0770 pesign pesign -
 +D /run/pesign 0770 pesign pesign -
--- 
-2.33.0
-

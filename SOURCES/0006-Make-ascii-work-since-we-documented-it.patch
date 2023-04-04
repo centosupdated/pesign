@@ -1,7 +1,7 @@
-From 9f411f4e797e983d2e8cb51dc5b9ab8db250c2e3 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 18 Apr 2017 19:05:40 -0400
-Subject: [PATCH 06/29] Make --ascii work, since we documented it.
+Subject: [PATCH] Make --ascii work, since we documented it.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -17,6 +17,3 @@ index 5a97748..5ae0c5c 100644
  pesign alias --certficate --certificate
  pesign alias --daemon --daemonize
 +pesign alias --ascii --ascii-armor
--- 
-2.13.4
-

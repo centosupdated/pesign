@@ -1,13 +1,13 @@
-From 9b4b12928c0450ac69d83293e179eec439465c03 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 22 Aug 2016 13:43:56 -0400
-Subject: [PATCH 16/29] efikeygen: add --modsign
+Subject: [PATCH] efikeygen: add --modsign
 
 ---
- src/cms_common.c | 29 ++++++++++++++++++++++++++++
+ src/cms_common.c | 29 +++++++++++++++++++++++++++
+ src/efikeygen.c  | 61 ++++++++++++++++++++++++++++++++++++++++++++------------
  src/cms_common.h |  1 +
- src/efikeygen.c  | 59 ++++++++++++++++++++++++++++++++++++++++++++------------
- 3 files changed, 77 insertions(+), 12 deletions(-)
+ 3 files changed, 78 insertions(+), 13 deletions(-)
 
 diff --git a/src/cms_common.c b/src/cms_common.c
 index 6a4e6a7..2df2cfe 100644
@@ -49,18 +49,6 @@ index 6a4e6a7..2df2cfe 100644
  int
  generate_octet_string(cms_context *cms, SECItem *encoded, SECItem *original)
  {
-diff --git a/src/cms_common.h b/src/cms_common.h
-index c7d7268..7a31273 100644
---- a/src/cms_common.h
-+++ b/src/cms_common.h
-@@ -123,6 +123,7 @@ extern int wrap_in_seq(cms_context *cms, SECItem *der,
- 			SECItem *items, int num_items);
- extern int make_context_specific(cms_context *cms, int ctxt, SECItem *encoded,
- 			SECItem *original);
-+extern int make_eku_oid(cms_context *cms, SECItem *encoded, SECOidTag oid_tag);
- extern int generate_validity(cms_context *cms, SECItem *der, time_t start,
- 				time_t end);
- extern int generate_common_name(cms_context *cms, SECItem *der, char *cn);
 diff --git a/src/efikeygen.c b/src/efikeygen.c
 index 8a515a5..9390578 100644
 --- a/src/efikeygen.c
@@ -86,15 +74,17 @@ index 8a515a5..9390578 100644
 -		.len = 12,
 -		.type = siBuffer
 -	};
+-
+-
 +	SECItem values[2];
 +	SECItem wrapped = { 0 };
-+	SECStatus status;
+ 	SECStatus status;
 +	SECOidTag tag;
 +	int rc;
 +
 +	if (modsign_only < 1 || modsign_only > 2)
 +		cmsreterr(-1, cms, "could not encode extended key usage");
- 
++
 +	rc = make_eku_oid(cms, &values[0], SEC_OID_EXT_KEY_USAGE_CODE_SIGN);
 +	if (rc < 0)
 +		cmsreterr(-1, cms, "could not encode extended key usage");
@@ -108,8 +98,7 @@ index 8a515a5..9390578 100644
 +	rc = wrap_in_seq(cms, &wrapped, values, modsign_only);
 +	if (rc < 0)
 +		cmsreterr(-1, cms, "could not encode extended key usage");
- 
--	SECStatus status;
++
  
  	status = CERT_AddExtension(extHandle, SEC_OID_X509_EXT_KEY_USAGE,
 -					&value, PR_FALSE, PR_TRUE);
@@ -192,6 +181,15 @@ index 8a515a5..9390578 100644
  	if (rc < 0)
  		exit(1);
  
--- 
-2.13.4
-
+diff --git a/src/cms_common.h b/src/cms_common.h
+index c7d7268..7a31273 100644
+--- a/src/cms_common.h
++++ b/src/cms_common.h
+@@ -123,6 +123,7 @@ extern int wrap_in_seq(cms_context *cms, SECItem *der,
+ 			SECItem *items, int num_items);
+ extern int make_context_specific(cms_context *cms, int ctxt, SECItem *encoded,
+ 			SECItem *original);
++extern int make_eku_oid(cms_context *cms, SECItem *encoded, SECOidTag oid_tag);
+ extern int generate_validity(cms_context *cms, SECItem *der, time_t start,
+ 				time_t end);
+ extern int generate_common_name(cms_context *cms, SECItem *der, char *cn);

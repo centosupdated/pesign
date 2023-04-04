@@ -1,7 +1,7 @@
-From 713e61448a6ffa3e6029a7c89fad61b8cb08c9ff Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 25 Apr 2017 17:00:46 -0400
-Subject: [PATCH 19/29] more about the time
+Subject: [PATCH] more about the time
 
 ---
  src/certdb.c | 59 +++++++++++++++++++++++++++++++++--------------------------
@@ -11,7 +11,7 @@ diff --git a/src/certdb.c b/src/certdb.c
 index 673e074..1078a8a 100644
 --- a/src/certdb.c
 +++ b/src/certdb.c
-@@ -345,8 +345,10 @@ check_cert(pesigcheck_context *ctx, SECItem *sig, efi_guid_t *sigtype,
+@@ -345,14 +345,46 @@ check_cert(pesigcheck_context *ctx, SECItem *sig, efi_guid_t *sigtype,
  	PRBool result;
  	SECStatus rv;
  	db_status status = NOT_FOUND;
@@ -23,10 +23,14 @@ index 673e074..1078a8a 100644
  
  	efi_guid_t efi_x509 = efi_guid_x509_cert;
  
-@@ -358,6 +360,36 @@ check_cert(pesigcheck_context *ctx, SECItem *sig, efi_guid_t *sigtype,
- 	if (!cinfo)
- 		goto out;
+ 	if (memcmp(sigtype, &efi_x509, sizeof(efi_guid_t)) != 0)
+ 		return NOT_FOUND;
  
++	cinfo = SEC_PKCS7DecodeItem(pkcs7sig, NULL, NULL, NULL, NULL, NULL,
++				    NULL, NULL);
++	if (!cinfo)
++		goto out;
++
 +	notBefore = earlyNow;
 +	notAfter = lateNow;
 +	find_cert_times(cinfo, &notBefore, &notAfter);
@@ -52,14 +56,9 @@ index 673e074..1078a8a 100644
 +	atTime = earlyNow / 2 + lateNow / 2;
 +
 +
-+	cinfo = SEC_PKCS7DecodeItem(pkcs7sig, NULL, NULL, NULL, NULL, NULL,
-+				    NULL, NULL);
-+	if (!cinfo)
-+		goto out;
-+
- 	/* Generate the digest of contentInfo */
- 	/* XXX support only sha256 for now */
- 	digest = SECITEM_AllocItem(NULL, NULL, 32);
+ 	cinfo = SEC_PKCS7DecodeItem(pkcs7sig, NULL, NULL, NULL, NULL, NULL,
+ 				    NULL, NULL);
+ 	if (!cinfo)
 @@ -401,31 +433,6 @@ check_cert(pesigcheck_context *ctx, SECItem *sig, efi_guid_t *sigtype,
  			PORT_ErrorToString(PORT_GetError()));
  		goto out;
@@ -92,6 +91,3 @@ index 673e074..1078a8a 100644
  
  	/* Verify the signature */
  	result = SEC_PKCS7VerifyDetachedSignatureAtTime(cinfo,
--- 
-2.13.4
-

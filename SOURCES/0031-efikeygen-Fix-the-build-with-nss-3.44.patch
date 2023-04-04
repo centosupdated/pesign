@@ -1,4 +1,4 @@
-From d1a7496d18dc1e230115b30fa09e4481c485a27d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 14 May 2019 11:28:38 -0400
 Subject: [PATCH] efikeygen: Fix the build with nss 3.44
@@ -41,6 +41,3 @@ index 9390578..089e6a7 100644
  
  	if (is_ca)
  		type |= NS_CERT_TYPE_SSL_CA |
--- 
-2.33.0
-

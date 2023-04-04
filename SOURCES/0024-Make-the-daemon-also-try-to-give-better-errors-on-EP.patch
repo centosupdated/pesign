@@ -1,8 +1,7 @@
-From a7b0f7e1ce2de1acea9a8c286a0ff3dd9bc245cb Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Tue, 8 Aug 2017 17:28:19 -0400
-Subject: [PATCH 24/29] Make the daemon also try to give better errors on
- -EPERM etc.
+Subject: [PATCH] Make the daemon also try to give better errors on -EPERM etc.
 
 Basically 6796e5f but also for the daemon.  This also tries to fix them
 up to save errno better, for more accurate reporting.
@@ -90,6 +89,3 @@ index 5879cfc..6ceda34 100644
  		}
  
  		status = register_oids(ctxp->cms_ctx);
--- 
-2.13.4
-

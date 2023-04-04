@@ -1,7 +1,7 @@
-From e0238e2363f9668aee07b2e44a8f358e694551c0 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Mon, 24 Apr 2017 15:18:10 -0400
-Subject: [PATCH 09/29] pesigcheck: make --certfile actually work
+Subject: [PATCH] pesigcheck: make --certfile actually work
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -42,6 +42,3 @@ index 0d49c1a..d7be542 100644
  		 .argDescrip = "<certfile>" },
  		POPT_AUTOALIAS
  		POPT_AUTOHELP
--- 
-2.13.4
-

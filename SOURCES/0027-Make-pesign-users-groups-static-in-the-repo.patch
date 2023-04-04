@@ -1,7 +1,7 @@
-From a133d051c3f8acf3e058e92711eb528c3c0f41f9 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Peter Jones <pjones@redhat.com>
 Date: Thu, 10 Aug 2017 10:03:37 -0400
-Subject: [PATCH 27/29] Make pesign-{users,groups} static in the repo.
+Subject: [PATCH] Make pesign-{users,groups} static in the repo.
 
 Signed-off-by: Peter Jones <pjones@redhat.com>
 ---
@@ -49,6 +49,3 @@ index 0000000..7f57cc5
 +++ b/src/pesign-users
 @@ -0,0 +1 @@
 +pesign
--- 
-2.13.4
-
